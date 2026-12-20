@@ -47,6 +47,10 @@ export default function HeaderNav() {
     };
 
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const isMobileLike =
+      window.innerWidth < 768 ||
+      Boolean(window.matchMedia?.("(pointer: coarse)").matches);
+
     if (typeof document.startViewTransition !== "function" || reducedMotion) {
       applyTheme();
       persistTheme();
@@ -80,7 +84,19 @@ export default function HeaderNav() {
 
     vt.ready
       .then(() => {
-        // Pure compositor clip-path reveal only (zero per-frame filter shaders -> silky 60/120fps)
+        // Mobile GPUs (120Hz OLED / Brave Android) stay silky with pure opacity fade;
+        // desktop gets the circular Lamplight Eclipse clip-path reveal.
+        if (isMobileLike) {
+          root.animate(
+            { opacity: [0, 1] },
+            {
+              duration: 240,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
+          return;
+        }
         root.animate(
           {
             clipPath: [

@@ -296,7 +296,7 @@ export default function OpenSourceSection() {
                       key={tab}
                       type="button"
                       onClick={() => setFilter(tab)}
-                      className="relative rounded-md px-3 py-1 font-sans text-xs font-semibold transition-colors"
+                      className="relative whitespace-nowrap rounded-md px-2.5 py-1 font-sans text-xs font-semibold transition-colors sm:px-3"
                     >
                       {active && (
                         <motion.span
@@ -319,7 +319,7 @@ export default function OpenSourceSection() {
             </div>
 
             {/* Quiet Combined Reach Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-[#ede7dc] bg-[#faf7f2] px-5 py-2.5 font-mono text-[11.5px] text-[#5c5952] sm:px-7">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-[#ede7dc] bg-[#faf7f2] px-4 py-2.5 font-mono text-[11.5px] text-[#5c5952] sm:px-7">
               <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
                 <span className="inline-flex items-center gap-1.5">
                   <StarIcon />
@@ -407,7 +407,7 @@ export default function OpenSourceSection() {
                               href={pr.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="group flex items-center gap-3 rounded-xl px-2.5 py-2 transition-colors duration-200 hover:bg-[#f4efe7]"
+                              className="group flex items-center gap-2.5 rounded-xl px-1.5 py-2 transition-colors duration-200 hover:bg-[#f4efe7] sm:gap-3 sm:px-2.5"
                             >
                               <PrBranchTrack merged={merged} />
 

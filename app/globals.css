@@ -124,7 +124,14 @@ html {
   scroll-behavior: smooth;
   background-color: var(--paper);
   color: var(--ink);
+  -webkit-text-size-adjust: 100%;
   transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -558,6 +565,11 @@ html.is-theme-switching *::after {
   animation-play-state: paused !important;
 }
 
+html.is-theme-switching header {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -570,7 +582,7 @@ html.is-theme-switching *::after {
 
 ::view-transition-new(root) {
   z-index: 9998;
-  will-change: clip-path;
+  will-change: clip-path, opacity;
 }
 
 /* ==========================================================================

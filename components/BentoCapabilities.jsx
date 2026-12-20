@@ -11,7 +11,7 @@ export default function BentoCapabilities() {
     >
       <div className="mx-auto max-w-[1240px]">
         {/* Section Header with vintage open toolbox vignette */}
-        <div className="mb-[clamp(44px,5.2vw,66px)] flex items-end justify-between gap-6">
+        <div className="mb-7 flex items-end justify-between gap-6 sm:mb-[clamp(44px,5.2vw,66px)]">
           <div>
             <h2 className="max-w-[24ch] font-display text-[clamp(1.9rem,3.3vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-ink">
               Four engineering surfaces. Built clean from the socket up.
@@ -46,7 +46,7 @@ export default function BentoCapabilities() {
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
             className="lg:col-span-7 flex flex-col justify-between rounded-[26px] border border-line bg-paper-card p-3.5 transition-shadow duration-300 hover:shadow-[0_18px_44px_-24px_rgba(30,45,74,0.22)]"
           >
-            <div className="relative flex min-h-[195px] items-center justify-center overflow-hidden rounded-[18px] bg-[#e2efe8] p-6">
+            <div className="relative flex min-h-[152px] items-center justify-center overflow-hidden rounded-[18px] bg-[#e2efe8] p-3.5 sm:min-h-[195px] sm:p-6">
               {/* Exact SVG path-locked gRPC / Cache flow */}
               <svg viewBox="0 0 460 124" className="w-full max-w-[440px]" fill="none">
                 <defs>
@@ -131,8 +131,8 @@ export default function BentoCapabilities() {
               </svg>
             </div>
 
-            <div className="px-4 pb-4 pt-5">
-              <h3 className="font-sans text-[1.22rem] font-bold tracking-tight text-ink">
+            <div className="px-3 pb-3 pt-4 sm:px-4 sm:pb-4 sm:pt-5">
+              <h3 className="font-sans text-[1.15rem] font-bold tracking-tight text-ink sm:text-[1.22rem]">
                 Modular Go &amp; Node.js Backends
               </h3>
               <p className="mt-1.5 text-[0.95rem] leading-[1.6] text-muted">
@@ -162,9 +162,9 @@ export default function BentoCapabilities() {
               className="animate-gentle-bob pointer-events-none absolute bottom-full right-6 z-20 hidden h-auto w-[78px] translate-y-[18%] select-none lg:block xl:right-8 xl:w-[96px]"
               draggable={false}
             />
-            <div className="relative flex min-h-[195px] items-center justify-center overflow-hidden rounded-[18px] bg-[#f4ebd0] p-5">
+            <div className="relative flex min-h-[164px] items-center justify-center overflow-hidden rounded-[18px] bg-[#f4ebd0] p-3.5 sm:min-h-[195px] sm:p-5">
               {/* Miniature ink terminal angled cleanly on warm butter paper */}
-              <div className="w-full max-w-[320px] -rotate-1 rounded-xl border border-ink/20 bg-[#1e2d4a] p-4 font-mono text-[12px] text-[#f6f3ef] shadow-md">
+              <div className="w-full max-w-[320px] -rotate-1 overflow-x-auto rounded-xl border border-ink/20 bg-[#1e2d4a] p-3 font-mono text-[11px] text-[#f6f3ef] shadow-md sm:p-4 sm:text-[12px]">
                 <div className="mb-2.5 flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-[#e89f7c]" />
                   <span className="h-2 w-2 rounded-full bg-[#ecd58f]" />
@@ -184,8 +184,8 @@ export default function BentoCapabilities() {
               </div>
             </div>
 
-            <div className="px-4 pb-4 pt-5">
-              <h3 className="font-sans text-[1.22rem] font-bold tracking-tight text-ink">
+            <div className="px-3 pb-3 pt-4 sm:px-4 sm:pb-4 sm:pt-5">
+              <h3 className="font-sans text-[1.15rem] font-bold tracking-tight text-ink sm:text-[1.22rem]">
                 Low-level C++23 &amp; CLI tools
               </h3>
               <p className="mt-1.5 text-[0.95rem] leading-[1.6] text-muted">
@@ -204,7 +204,7 @@ export default function BentoCapabilities() {
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
             className="lg:col-span-5 flex flex-col justify-between rounded-[26px] border border-line bg-paper-card p-3.5 transition-shadow duration-300 hover:shadow-[0_18px_44px_-24px_rgba(30,45,74,0.22)]"
           >
-            <div className="relative flex min-h-[195px] items-center justify-center overflow-hidden rounded-[18px] bg-[#e2ecf4] p-6">
+            <div className="relative flex min-h-[168px] items-center justify-center overflow-hidden rounded-[18px] bg-[#e2ecf4] p-4 sm:min-h-[195px] sm:p-6">
               {/* Concentric Kubernetes / Telemetry visual */}
               <div className="relative flex h-36 w-36 items-center justify-center">
                 <motion.div
@@ -224,8 +224,8 @@ export default function BentoCapabilities() {
               </div>
             </div>
 
-            <div className="px-4 pb-4 pt-5">
-              <h3 className="font-sans text-[1.22rem] font-bold tracking-tight text-ink">
+            <div className="px-3 pb-3 pt-4 sm:px-4 sm:pb-4 sm:pt-5">
+              <h3 className="font-sans text-[1.15rem] font-bold tracking-tight text-ink sm:text-[1.22rem]">
                 Kubernetes, CI/CD &amp; Telemetry
               </h3>
               <p className="mt-1.5 text-[0.95rem] leading-[1.6] text-muted">

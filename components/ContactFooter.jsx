@@ -46,7 +46,7 @@ export default function ContactFooter() {
       className="scroll-mt-20 overflow-x-clip bg-paper text-ink"
     >
       {/* Top Editorial Strapline */}
-      <div className="relative px-[clamp(20px,5vw,72px)] pb-4 pt-6 text-center">
+      <div className="relative px-4 pb-4 pt-6 text-center sm:px-[clamp(20px,5vw,72px)]">
         <p className="mx-auto max-w-4xl text-balance font-display text-[clamp(1.45rem,2.4vw,2.1rem)] font-semibold leading-[1.22] tracking-[-0.025em] text-ink">
           Cranky backend, tangled system, or a wild OSS idea?{" "}
           <span className="statement-mark">Let&apos;s talk</span> before it pages someone.
@@ -57,7 +57,7 @@ export default function ContactFooter() {
       <div className="relative mx-auto grid max-w-[1440px] gap-12 px-4 pb-10 pt-[clamp(40px,6vw,84px)] sm:px-[clamp(20px,5vw,72px)] lg:grid-cols-[5fr_7fr] lg:gap-[clamp(36px,5vw,80px)]">
         {/* Left: Bramble Dispatch Counter + Compact Contact Form */}
         <div className="grid items-start gap-5 sm:grid-cols-[124px_1fr]">
-          <div className="mx-auto flex w-28 flex-col items-center sm:mx-0 sm:w-full">
+          <div className="mx-auto flex w-24 flex-col items-center sm:mx-0 sm:w-full">
             <Mascot variant="dispatch" interactive />
           </div>
 
@@ -65,7 +65,7 @@ export default function ContactFooter() {
             <h2 className="font-display text-[clamp(1.65rem,2.3vw,2.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-ink">
               Send a quick dispatch
             </h2>
-            <p className="mt-3 max-w-[400px] text-[0.96rem] leading-[1.55] text-ink-soft/80">
+            <p className="mt-3 max-w-[420px] text-[0.95rem] leading-[1.55] text-ink-soft/80">
               Drop a message straight to my inbox, or write anytime to{" "}
               <a
                 href={`mailto:${profile.email}`}
@@ -76,47 +76,49 @@ export default function ContactFooter() {
               .
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-5 max-w-[430px] space-y-2.5">
-              <div className="flex flex-col gap-2.5 sm:flex-row">
+            <form onSubmit={handleSubmit} className="mt-5 w-full space-y-2.5 sm:max-w-[430px]">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Your name"
+                  className="min-w-0 w-full rounded-lg border border-line-strong bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent/40 sm:text-[0.92rem]"
+                />
                 <input
                   type="email"
                   name="email"
                   required
                   placeholder="you@domain.com"
-                  className="min-w-0 flex-1 rounded-lg border border-line-strong bg-white px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-muted focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent/40"
+                  className="min-w-0 w-full rounded-lg border border-line-strong bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent/40 sm:text-[0.92rem]"
                 />
+              </div>
+              <textarea
+                name="message"
+                rows={3}
+                required
+                placeholder="Tell me what you're building..."
+                className="w-full resize-none rounded-lg border border-line-strong bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent/40 sm:text-[0.92rem]"
+              />
+              <div className="flex flex-col gap-2.5 pt-0.5 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="submit"
                   disabled={status.state === "sending"}
-                  className="shrink-0 rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-on-ink transition hover:brightness-110 disabled:opacity-60"
+                  className="w-full shrink-0 rounded-lg bg-accent px-6 py-2.5 text-[0.95rem] font-semibold text-on-ink transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60 sm:w-auto"
                 >
-                  {status.state === "sending" ? "Sending..." : "Send"}
+                  {status.state === "sending" ? "Sending..." : "Send message"}
                 </button>
+                {status.message && (
+                  <p className="text-sm font-medium text-ink">{status.message}</p>
+                )}
               </div>
-              <input
-                type="text"
-                name="name"
-                required
-                placeholder="Your name"
-                className="w-full rounded-lg border border-line-strong bg-white px-3.5 py-2 text-[0.9rem] text-ink placeholder:text-muted focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent/40"
-              />
-              <textarea
-                name="message"
-                rows={2}
-                required
-                placeholder="Tell me what you're building..."
-                className="w-full rounded-lg border border-line-strong bg-white px-3.5 py-2 text-[0.9rem] text-ink placeholder:text-muted focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent/40"
-              />
-              {status.message && (
-                <p className="text-sm font-medium text-ink">{status.message}</p>
-              )}
             </form>
           </div>
         </div>
 
         {/* Right: 4-Column Link Directory + Corner Crate Vignette */}
         <div className="relative flex flex-col justify-between">
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 sm:gap-6">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 sm:gap-6">
             <div>
               <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink/60">
                 Work

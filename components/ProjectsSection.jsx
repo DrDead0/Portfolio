@@ -297,7 +297,7 @@ function UnigoMini() {
 
 function BookCliMini() {
   return (
-    <div className="terminal-surface w-full max-w-[348px] -rotate-[1deg] rounded-xl bg-ink px-4 py-3.5 font-mono text-[11px] leading-[1.68] text-[#f6f3ef] shadow-[0_12px_26px_-16px_rgba(30,45,74,0.55)] transition-transform duration-300 ease-out group-hover:rotate-0">
+    <div className="terminal-surface w-full max-w-[348px] -rotate-[1deg] overflow-x-auto rounded-xl bg-ink px-3 py-3 font-mono text-[10.5px] leading-[1.68] text-[#f6f3ef] shadow-[0_12px_26px_-16px_rgba(30,45,74,0.55)] transition-transform duration-300 ease-out group-hover:rotate-0 sm:px-4 sm:py-3.5 sm:text-[11px]">
       <p className="text-[#fbdcae]">
         book&gt; index ./repo
         <span className="ml-1 inline-block h-[11px] w-[5.5px] translate-y-[1.5px] bg-[#fbdcae] opacity-85 animate-pulse" />
