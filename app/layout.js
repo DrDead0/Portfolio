@@ -1,30 +1,49 @@
-import { Outfit, Ovo} from "next/font/google";
+import { Bricolage_Grotesque, Open_Sans, Inconsolata, Poppins } from "next/font/google";
 import "./globals.css";
-import GradientBackground from "../components/GradientBackground";
 
-const outfit = Outfit({
-  subsets: ["latin"], weight: ["400", "500", "600", "700"]
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-display",
 });
 
-const ovo = Ovo({
-  subsets: ["latin"], weight: ["400"]
+const openSans = Open_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
 });
 
+const inconsolata = Inconsolata({
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
 
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-wordmark",
+});
 
 export const metadata = {
-  title: "Ashish Chaurasiya",
-  description: "System & Backend Developer from Uttar Pradesh, India specializing in Backend Systems, Game Servers, and Agile Development.",
+  title: "Ashish Chaurasiya — System & Backend Developer",
+  description:
+    "System & Backend Developer from India specializing in backend architectures, game servers, distributed systems, and open-source software.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body
-        className={`${outfit.className} ${ovo.className} antialiased leading-8 overflow-x-hidden dark:bg-darkTheme dark:text-white`}
-        suppressHydrationWarning
-      >
-        <GradientBackground />
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${openSans.variable} ${inconsolata.variable} ${poppins.variable} scroll-smooth`}
+      suppressHydrationWarning
+    >
+      <head>
+        <link rel="preload" as="image" href="/art/crew/bramble-sleep.webp" type="image/webp" />
+        <link rel="preload" as="image" href="/art/crew/bramble-wave.webp" type="image/webp" />
+        <link rel="preload" as="image" href="/art/crew/hero-top-lamp.webp" type="image/webp" />
+        <link rel="preload" as="image" href="/art/crew/hero-top-shelf.webp" type="image/webp" />
+        <link rel="preload" as="image" href="/art/crew/hero-desk-corner.webp" type="image/webp" />
+      </head>
+      <body className="bg-paper text-ink antialiased selection:bg-[#fbdcae] selection:text-ink-bg">
         {children}
       </body>
     </html>

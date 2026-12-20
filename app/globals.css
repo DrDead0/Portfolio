@@ -2,83 +2,182 @@
 @tailwind components;
 @tailwind utilities;
 
-*{
-  font-family: Outfit;
+/*
+ * Typography System (strictly enforced across all components):
+ * - font-wordmark (Poppins): ONLY the "ashish." brand wordmark (header, splash, giant footer)
+ * - font-display (Bricolage Grotesque): ONLY hero h1, section-level h2 headings, and the simple quote
+ * - font-sans (Open Sans): ALL card titles, project titles, UI labels, buttons, tags, and body copy
+ * - font-mono (Inconsolata): ONLY code/CLI snippets, PR numbers, dates, and technical IDs
+ */
+:root {
+  --paper: #f6f3ef;
+  --hero-bg: #f9f9f6;
+  --card-bg: #fffdf9;
+  --ink: #1e2d4a;
+  --ink-bg: #11120f;
+  --ink-soft: #3b3a34;
+  --muted: #69665f;
+  --line: #dedbd2;
+  --line-strong: #bbb5a8;
+  --accent: #b85a1f;
+  --ochre: #9a6f06;
+  --brand-mint: #2effd1;
+  --hl: #fbdcae;
 }
 
-/* Astro-style hover effects */
-.astro-hover {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-origin: center;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
 }
 
-.astro-hover:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-.astro-hover-card {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+/* Blend clean white-paper illustrations seamlessly into warm paper */
+.art-multiply {
+  mix-blend-mode: multiply;
 }
 
-.astro-hover-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(138, 43, 226, 0.3);
-  box-shadow: 0 20px 40px rgba(138, 43, 226, 0.1);
+/* Subtle editorial highlighter marker sweep (like autter.dev .statement__mark) */
+.statement-mark {
+  background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 58% / 100% 82%;
+  color: var(--accent);
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-.astro-hover-button {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
+/* Animated line-drawing icons on hover (autter.dev .hicon pattern) */
+.hicon svg .hicon-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
 }
 
-.astro-hover-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-  transition: left 0.5s;
+[data-hicon-trigger]:hover .hicon svg .hicon-draw {
+  animation: hicon-trace 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.astro-hover-button:hover::before {
-  left: 100%;
+@keyframes hicon-trace {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
 }
 
-.astro-hover-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+@keyframes splash-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.astro-hover-link {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
+@keyframes gentle-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1deg);
+  }
 }
 
-.astro-hover-link::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #8a2be2, #4b0082);
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+@keyframes lantern-glow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
 }
 
-.astro-hover-link:hover::after {
-  width: 100%;
+@keyframes lamp-sway {
+  0%, 100% {
+    transform: rotate(-1.8deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
 }
 
-.astro-hover-link:hover {
-  color: #8a2be2;
+.animate-splash-spin {
+  animation: splash-spin 0.72s linear infinite;
 }
 
-/* Smooth transitions for all interactive elements */
-button, a, [role="button"], input, textarea, select {
-  transition: all 0.3s ease;
+.animate-gentle-bob {
+  animation: gentle-bob 4.2s ease-in-out infinite;
+}
+
+.animate-lantern-glow {
+  animation: lantern-glow 3s ease-in-out infinite;
+}
+
+.animate-lamp-sway {
+  animation: lamp-sway 6.4s ease-in-out infinite;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 38s linear infinite;
+}
+
+.marquee-mask:hover .marquee-track,
+.marquee-mask:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Footer Wordmark Stage — Clean grounded placeholder ready for seamless
+   Nano Banana frame-by-frame PCB-fixing + sweat-wipe WebP sprite strip.
+   ========================================================================== */
+.footer-stage {
+  container-type: inline-size;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-bob,
+  .animate-lantern-glow,
+  .animate-lamp-sway,
+  .marquee-track,
+  .marquee-track-reverse {
+    animation: none;
+  }
 }
