@@ -59,7 +59,7 @@ export default function StatementBand() {
   return (
     <section
       id="experience"
-      className="scroll-mt-20 overflow-x-clip bg-paper px-[clamp(20px,5vw,72px)] py-[clamp(48px,6vw,84px)]"
+      className="scroll-mt-20 overflow-x-clip bg-paper px-4 py-[clamp(48px,6vw,84px)] sm:px-[clamp(20px,5vw,72px)]"
     >
       <div className="mx-auto max-w-[1220px]">
         {/* Section heading with Bramble routing braided patch cables toward the climb */}
@@ -195,7 +195,7 @@ export default function StatementBand() {
 
           {/* Aligned 3-Column Content directly beneath each curve stem */}
           <div className="grid grid-cols-[20%_36%_44%] pt-2.5">
-            <div className="pr-5">
+            <div className="min-w-0 pr-3 lg:pr-5">
               <p className="font-sans text-[13.5px] font-bold text-ink">Career start</p>
               <p className="mt-1 font-sans text-[13px] leading-[1.55] text-muted">
                 Foundations to production systems.
@@ -209,7 +209,7 @@ export default function StatementBand() {
                   key={item.id}
                   onMouseEnter={() => setHoveredId(item.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  className={idx === 0 ? "pl-[4%] pr-8" : "pl-[3.4%]"}
+                  className={idx === 0 ? "min-w-0 pl-[4%] pr-4 lg:pr-8" : "min-w-0 pl-[3.4%]"}
                 >
                   <p className="font-sans text-[12.5px] font-semibold text-accent">
                     {item.period}

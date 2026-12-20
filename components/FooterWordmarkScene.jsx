@@ -11,10 +11,10 @@ import React from "react";
  */
 export default function FooterWordmarkScene() {
   return (
-    <div className="footer-stage relative w-full overflow-x-clip px-[clamp(20px,5vw,72px)] pb-[clamp(26px,3.2vw,44px)] pt-[clamp(64px,9vw,124px)]">
-      <div className="relative mx-auto flex max-w-[1440px] flex-wrap items-end justify-between gap-6">
+    <div className="footer-stage relative w-full overflow-x-clip px-4 pb-[clamp(26px,3.2vw,44px)] pt-[clamp(48px,9vw,124px)] sm:px-[clamp(20px,5vw,72px)]">
+      <div className="relative mx-auto flex max-w-[1440px] flex-col items-center justify-center gap-4 md:flex-row md:items-end md:justify-between md:gap-6">
         {/* Left & Center: CRT/Server Nook + Giant "ashish." Wordmark */}
-        <div className="flex items-end">
+        <div className="flex items-end justify-center md:justify-start">
           <div
             className="pointer-events-none relative hidden shrink-0 self-end pb-1 md:block"
             aria-hidden="true"
@@ -39,14 +39,14 @@ export default function FooterWordmarkScene() {
           </div>
 
           <span
-            className="footer-wordmark block select-none font-wordmark text-[clamp(3.6rem,16.8cqw,15.5rem)] font-semibold lowercase leading-[0.76] tracking-[-0.04em] md:ml-[clamp(10px,1.8vw,28px)]"
+            className="footer-wordmark block select-none font-wordmark text-[clamp(3.25rem,16.5vw,15rem)] font-semibold lowercase leading-[0.76] tracking-[-0.04em] md:ml-[clamp(10px,1.8vw,28px)]"
           >
             ashish<span className="text-accent">.</span>
           </span>
         </div>
 
         {/* Right: Bramble & Bolt seated cleanly at the motherboard workbench */}
-        <div className="pointer-events-none ml-auto shrink-0 self-end" aria-hidden="true">
+        <div className="pointer-events-none shrink-0 self-center md:ml-auto md:self-end" aria-hidden="true">
           <img
             src="/art/crew/bramble-motherboard.webp"
             alt=""
@@ -54,7 +54,7 @@ export default function FooterWordmarkScene() {
             height={485}
             loading="lazy"
             decoding="async"
-            className="block h-auto w-[clamp(192px,20vw,286px)] select-none"
+            className="block h-auto w-[clamp(180px,46vw,230px)] select-none md:w-[clamp(188px,19vw,286px)]"
             draggable={false}
           />
         </div>

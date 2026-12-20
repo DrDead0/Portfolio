@@ -240,7 +240,7 @@ export default function OpenSourceSection() {
   return (
     <section
       id="open-source"
-      className="scroll-mt-20 bg-paper px-[clamp(20px,5vw,72px)] pb-10 pt-6"
+      className="scroll-mt-20 bg-paper px-4 pb-10 pt-6 sm:px-[clamp(20px,5vw,72px)]"
     >
       <div className="mx-auto max-w-[1160px]">
         {/* Section Heading + flying Pip delivering a wax-sealed patch */}
@@ -270,14 +270,14 @@ export default function OpenSourceSection() {
         </div>
 
         {/* Bramble & Pip resting on a hand-painted oak wooden plank mounted across the notebook edge */}
-        <div className="relative pt-[96px] sm:pt-[122px]">
+        <div className="relative pt-[84px] sm:pt-[122px]">
           <div className="relative z-10 overflow-visible rounded-[22px] border border-[#d8d3c8] bg-[#fffdf9] shadow-[0_22px_50px_-32px_rgba(30,45,74,0.22)]">
-            <div className="pointer-events-auto absolute bottom-full left-1/2 z-20 w-[220px] -translate-x-1/2 translate-y-[10%] drop-shadow-[0_4px_5px_rgba(46,30,18,0.16)] sm:w-[260px]">
+            <div className="pointer-events-auto absolute bottom-full left-1/2 z-20 w-[192px] -translate-x-1/2 translate-y-[10%] drop-shadow-[0_4px_5px_rgba(46,30,18,0.16)] sm:w-[260px]">
               <Mascot variant="peek" interactive />
             </div>
 
             {/* Warm Notebook Header Bar (rounded top corners explicitly so inner bar clips cleanly) */}
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-t-[21px] border-b border-[#e5dfd4] bg-[#f4efe7] px-5 py-3.5 sm:px-7">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-t-[21px] border-b border-[#e5dfd4] bg-[#f4efe7] px-4 py-3.5 sm:gap-4 sm:px-7">
               <div className="flex items-center gap-2.5">
                 <GitBranchGlyph />
                 <span className="font-sans text-sm font-bold text-ink">
@@ -359,7 +359,7 @@ export default function OpenSourceSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                      className="grid gap-4 px-5 py-5 sm:px-7 md:grid-cols-[275px_1fr] md:gap-8"
+                      className="grid gap-4 px-4 py-5 sm:px-7 md:grid-cols-[240px_1fr] lg:grid-cols-[275px_1fr] md:gap-8"
                     >
                       {/* Left: Project identity + live stats */}
                       <div>
@@ -432,7 +432,7 @@ export default function OpenSourceSection() {
                               </div>
 
                               <span className="shrink-0 font-sans text-xs font-semibold text-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-ink">
-                                View PR →
+                                <span className="hidden sm:inline">View PR </span>→
                               </span>
                             </a>
                           );

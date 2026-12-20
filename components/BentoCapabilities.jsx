@@ -7,7 +7,7 @@ export default function BentoCapabilities() {
   return (
     <section
       id="capabilities"
-      className="scroll-mt-20 bg-paper px-6 pb-[clamp(36px,4vw,60px)] pt-[clamp(44px,5.5vw,76px)]"
+      className="scroll-mt-20 bg-paper px-4 pb-[clamp(36px,4vw,60px)] pt-[clamp(44px,5.5vw,76px)] sm:px-[clamp(20px,5vw,72px)]"
     >
       <div className="mx-auto max-w-[1240px]">
         {/* Section Header with vintage open toolbox vignette */}
@@ -159,7 +159,7 @@ export default function BentoCapabilities() {
               loading="lazy"
               decoding="async"
               aria-hidden="true"
-              className="animate-gentle-bob pointer-events-none absolute bottom-full right-8 z-20 hidden h-auto w-[96px] translate-y-[18%] select-none lg:block"
+              className="animate-gentle-bob pointer-events-none absolute bottom-full right-6 z-20 hidden h-auto w-[78px] translate-y-[18%] select-none lg:block xl:right-8 xl:w-[96px]"
               draggable={false}
             />
             <div className="relative flex min-h-[195px] items-center justify-center overflow-hidden rounded-[18px] bg-[#f4ebd0] p-5">
@@ -244,14 +244,14 @@ export default function BentoCapabilities() {
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
             className="lg:col-span-7 flex flex-col justify-between rounded-[26px] border border-line bg-paper-card p-3.5 transition-shadow duration-300 hover:shadow-[0_18px_44px_-24px_rgba(30,45,74,0.22)]"
           >
-            <div className="relative flex min-h-[195px] items-center justify-center overflow-hidden rounded-[18px] bg-[#f4dfd6] p-6">
+            <div className="relative flex min-h-[156px] items-center justify-center overflow-hidden rounded-[18px] bg-[#f4dfd6] p-3.5 sm:min-h-[195px] sm:p-6">
               {/* Exact path-locked bi-directional WebSocket / SSE wave */}
               <div className="flex w-full max-w-[440px] items-center">
-                <div className="relative z-10 shrink-0 rounded-xl border border-ink/10 bg-paper-card px-4 py-2.5 font-sans text-xs font-semibold text-ink shadow-sm">
+                <div className="relative z-10 shrink-0 rounded-xl border border-ink/10 bg-paper-card px-2.5 py-2 font-sans text-[10.5px] font-semibold text-ink shadow-sm sm:px-4 sm:py-2.5 sm:text-xs">
                   WebSockets / SSE
                 </div>
 
-                <div className="relative -mx-2 flex-1">
+                <div className="relative -mx-1.5 min-w-[48px] flex-1 sm:-mx-2">
                   <svg viewBox="0 0 184 52" className="block w-full" fill="none">
                     <defs>
                       <path
@@ -303,7 +303,7 @@ export default function BentoCapabilities() {
                   </svg>
                 </div>
 
-                <div className="relative z-10 shrink-0 rounded-xl bg-[#1e2d4a] px-4 py-2.5 font-sans text-xs font-semibold text-[#f6f3ef] shadow-sm">
+                <div className="relative z-10 shrink-0 rounded-xl bg-[#1e2d4a] px-2.5 py-2 font-sans text-[10.5px] font-semibold text-[#f6f3ef] shadow-sm sm:px-4 sm:py-2.5 sm:text-xs">
                   Idempotent State
                 </div>
               </div>

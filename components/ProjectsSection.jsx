@@ -636,7 +636,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="scroll-mt-20 bg-paper px-[clamp(20px,5vw,72px)] pb-[clamp(48px,6vw,76px)] pt-12"
+      className="scroll-mt-20 bg-paper px-4 pb-[clamp(48px,6vw,76px)] pt-12 sm:px-[clamp(20px,5vw,72px)]"
     >
       <div className="mx-auto max-w-[1240px]">
         {/* Tight Section Header with Bramble & Bolt fixing the PCB */}
@@ -681,14 +681,14 @@ export default function ProjectsSection() {
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ type: "spring", stiffness: 320, damping: 24 }}
                 onClick={() => setSelectedIdx(idx)}
-                className={`group flex cursor-pointer flex-col justify-between rounded-[24px] border border-line bg-paper-card p-3 transition-[box-shadow,border-color] duration-300 hover:border-line-strong hover:shadow-[0_18px_40px_-24px_rgba(30,45,74,0.24)] ${
+                className={`group flex cursor-pointer flex-col justify-between rounded-[24px] border border-line bg-paper-card p-2.5 transition-[box-shadow,border-color] duration-300 hover:border-line-strong hover:shadow-[0_18px_40px_-24px_rgba(30,45,74,0.24)] sm:p-3 ${
                   spanLastOdd ? "md:col-span-2" : ""
                 }`}
               >
                 {/* Compact Living Scene matching BentoCapabilities */}
                 <div
                   style={{ backgroundColor: theme.bg }}
-                  className="relative flex h-[148px] items-center justify-center overflow-hidden rounded-[16px] px-5"
+                  className="relative flex h-[132px] items-center justify-center overflow-hidden rounded-[16px] px-3 sm:h-[148px] sm:px-5"
                 >
                   <MiniVisual project={project} accent={theme.accent} />
                 </div>
@@ -767,7 +767,7 @@ export default function ProjectsSection() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 360, damping: 36 }}
-              className="relative z-10 flex h-full w-full max-w-[540px] flex-col overflow-y-auto border-l border-line-strong bg-paper shadow-[-20px_0_60px_-24px_rgba(30,45,74,0.35)]"
+              className="relative z-10 flex h-full w-full max-w-full flex-col overflow-y-auto border-l border-line-strong bg-paper shadow-[-20px_0_60px_-24px_rgba(30,45,74,0.35)] sm:max-w-[540px]"
             >
               {/* Sticky Drawer Top Bar */}
               <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-[#f4efe7]/95 px-6 py-4 backdrop-blur-sm">
@@ -810,7 +810,7 @@ export default function ProjectsSection() {
               </div>
 
               {/* Drawer Body */}
-              <div className="flex-1 space-y-6 p-6 sm:p-7">
+              <div className="flex-1 space-y-6 p-4 sm:p-7">
                 <div>
                   <p
                     className="font-sans text-[13px] font-semibold"
@@ -863,7 +863,7 @@ export default function ProjectsSection() {
               </div>
 
               {/* Sticky Drawer Actions */}
-              <div className="sticky bottom-0 flex flex-wrap items-center gap-4 border-t border-line bg-[#f4efe7]/95 px-6 py-4 backdrop-blur-sm">
+              <div className="sticky bottom-0 flex flex-wrap items-center gap-4 border-t border-line bg-[#f4efe7]/95 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:px-6">
                 {activeProject.liveUrl && (
                   <a
                     href={activeProject.liveUrl}

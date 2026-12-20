@@ -68,11 +68,11 @@ export default function AboutAndStack() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 overflow-x-clip bg-paper pb-[clamp(24px,3vw,40px)] pt-[clamp(76px,9vw,112px)]"
+      className="scroll-mt-20 overflow-x-clip bg-paper pb-[clamp(24px,3vw,40px)] pt-10 lg:pt-[clamp(76px,9vw,112px)]"
     >
-      {/* Compact 3-Column Bento About */}
-      <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,72px)]">
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[0.88fr_1.18fr_1.16fr]">
+      {/* Responsive Bento About: 1 col phone -> 2 col balanced tablet -> 3 col desktop */}
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-[clamp(20px,5vw,72px)]">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-[0.88fr_1.18fr_1.16fr]">
           {/* Card 1: Clean Portrait Card */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -82,7 +82,7 @@ export default function AboutAndStack() {
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
             className="rounded-[24px] border border-line bg-paper-card p-3 transition-shadow duration-300 hover:shadow-[0_18px_36px_-22px_rgba(30,45,74,0.22)]"
           >
-            <div className="relative h-[290px] overflow-hidden rounded-[16px] bg-[#ebe5db] lg:h-full lg:min-h-[310px]">
+            <div className="relative h-[320px] overflow-hidden rounded-[16px] bg-[#ebe5db] sm:h-[360px] md:h-full md:min-h-[300px] lg:min-h-[310px]">
               <img
                 src="/art/ashish-portrait.jpg"
                 alt={profile.name}
@@ -147,8 +147,8 @@ export default function AboutAndStack() {
             </div>
           </motion.div>
 
-          {/* Column 3: Two snug stacked cards — zero empty chasm! */}
-          <div className="flex flex-col gap-5">
+          {/* Column 3: Two snug stacked cards on phone/desktop, balanced 2-col row on tablet */}
+          <div className="flex flex-col gap-5 md:col-span-2 md:grid md:grid-cols-2 md:gap-5 lg:col-span-1 lg:flex lg:flex-col">
             {/* Top Box: Main Stack Switcher (3 tabs, snug pastel tray) */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -242,7 +242,7 @@ export default function AboutAndStack() {
               className="rounded-[24px] border border-line bg-paper-card p-3 transition-shadow duration-300 hover:shadow-[0_18px_36px_-22px_rgba(30,45,74,0.22)]"
             >
               <div className="rounded-[16px] bg-[#f3e6df] p-4">
-                <div className="flex items-baseline justify-between gap-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                   <h3 className="font-sans text-[13.5px] font-bold text-ink">
                     Side hobby · Game dev &amp; servers
                   </h3>
@@ -277,7 +277,7 @@ export function ToolRibbon() {
   return (
     <section className="overflow-x-clip bg-paper pb-[clamp(24px,3vw,40px)] pt-[clamp(16px,2vw,28px)]">
       <div>
-        <div className="mx-auto mb-5 flex max-w-[1240px] items-end justify-center gap-6 px-6">
+        <div className="mx-auto mb-5 flex max-w-[1240px] items-end justify-center gap-6 px-4 sm:px-6">
           <img
             src="/art/crew/prop-toolbox.webp"
             alt=""
@@ -305,37 +305,37 @@ export function ToolRibbon() {
           />
         </div>
 
-        <div className="marquee-mask space-y-5 overflow-hidden py-2">
-          <div className="marquee-track gap-10 pr-10">
+        <div className="marquee-mask space-y-4 overflow-hidden py-2 sm:space-y-5">
+          <div className="marquee-track gap-6 pr-6 sm:gap-10 sm:pr-10">
             {[...ROW_ONE, ...ROW_ONE].map((tool, i) => (
               <div
                 key={`r1-${tool.name}-${i}`}
-                className="inline-flex shrink-0 items-center gap-3 text-ink-soft/85 transition hover:text-ink"
+                className="inline-flex shrink-0 items-center gap-2.5 text-ink-soft/85 transition hover:text-ink sm:gap-3"
               >
                 <Image
                   src={tool.icon}
                   alt={tool.name}
-                  className="h-7 w-7 object-contain opacity-90"
+                  className="h-6 w-6 object-contain opacity-90 sm:h-7 sm:w-7"
                 />
-                <span className="font-sans text-[1.05rem] font-semibold tracking-tight">
+                <span className="font-sans text-[0.95rem] font-semibold tracking-tight sm:text-[1.05rem]">
                   {tool.name}
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="marquee-track-reverse gap-10 pr-10">
+          <div className="marquee-track-reverse gap-6 pr-6 sm:gap-10 sm:pr-10">
             {[...ROW_TWO, ...ROW_TWO].map((tool, i) => (
               <div
                 key={`r2-${tool.name}-${i}`}
-                className="inline-flex shrink-0 items-center gap-3 text-ink-soft/85 transition hover:text-ink"
+                className="inline-flex shrink-0 items-center gap-2.5 text-ink-soft/85 transition hover:text-ink sm:gap-3"
               >
                 <Image
                   src={tool.icon}
                   alt={tool.name}
-                  className="h-7 w-7 object-contain opacity-90"
+                  className="h-6 w-6 object-contain opacity-90 sm:h-7 sm:w-7"
                 />
-                <span className="font-sans text-[1.05rem] font-semibold tracking-tight">
+                <span className="font-sans text-[0.95rem] font-semibold tracking-tight sm:text-[1.05rem]">
                   {tool.name}
                 </span>
               </div>

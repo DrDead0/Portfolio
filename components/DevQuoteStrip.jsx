@@ -27,12 +27,12 @@ export default function DevQuoteStrip() {
   }, [idx, reduced]);
 
   return (
-    <section className="bg-paper px-[clamp(20px,5vw,72px)] pb-2 pt-4 text-center">
+    <section className="bg-paper px-4 pb-2 pt-4 text-center sm:px-[clamp(20px,5vw,72px)]">
       <button
         type="button"
         onClick={() => setIdx((prev) => (prev + 1) % QUOTES.length)}
         title="Click for next quote"
-        className="mx-auto flex h-[92px] w-full max-w-3xl cursor-pointer items-center justify-center focus:outline-none sm:h-[72px]"
+        className="mx-auto flex min-h-[108px] w-full max-w-3xl cursor-pointer items-center justify-center py-2 focus:outline-none sm:min-h-[82px]"
       >
         <AnimatePresence mode="wait">
           <motion.div

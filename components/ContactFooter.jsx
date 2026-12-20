@@ -53,7 +53,7 @@ export default function ContactFooter() {
       </div>
 
       {/* Main 2-Column Footer Area (autter.dev 5fr / 7fr grid) */}
-      <div className="relative mx-auto grid max-w-[1440px] gap-12 px-[clamp(20px,5vw,72px)] pb-10 pt-[clamp(48px,6vw,84px)] lg:grid-cols-[5fr_7fr] lg:gap-[clamp(36px,5vw,80px)]">
+      <div className="relative mx-auto grid max-w-[1440px] gap-12 px-4 pb-10 pt-[clamp(40px,6vw,84px)] sm:px-[clamp(20px,5vw,72px)] lg:grid-cols-[5fr_7fr] lg:gap-[clamp(36px,5vw,80px)]">
         {/* Left: Bramble Dispatch Counter + Compact Contact Form */}
         <div className="grid items-start gap-5 sm:grid-cols-[124px_1fr]">
           <div className="mx-auto flex w-28 flex-col items-center sm:mx-0 sm:w-full">
@@ -253,7 +253,7 @@ export default function ContactFooter() {
       <FooterWordmarkScene />
 
       {/* Clean Editorial Colophon Bar */}
-      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-[clamp(20px,5vw,72px)] pb-9 pt-4 font-sans text-[13px] text-muted sm:flex-row">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-4 pb-[max(2.25rem,env(safe-area-inset-bottom))] pt-4 font-sans text-[13px] text-muted sm:flex-row sm:px-[clamp(20px,5vw,72px)]">
         <p>
           © {new Date().getFullYear()} <span className="font-semibold text-ink">{profile.name}</span> · Gorakhpur, India
         </p>

@@ -205,23 +205,23 @@ export default function HeaderNav() {
           : "bg-paper/80"
       }`}
     >
-      <div className="mx-auto grid h-full max-w-[1440px] grid-cols-2 items-center px-[clamp(20px,5vw,72px)] md:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto grid h-full max-w-[1440px] grid-cols-2 items-center px-4 sm:px-[clamp(20px,5vw,72px)] lg:grid-cols-[1fr_auto_1fr]">
         <a
           href="#"
           onClick={() => {
             setHoveredId(null);
             setActiveId("");
           }}
-          className="inline-flex w-fit items-baseline font-wordmark text-[30px] font-semibold lowercase tracking-tight text-ink transition-opacity hover:opacity-75"
+          className="inline-flex w-fit items-baseline font-wordmark text-[26px] font-semibold lowercase tracking-tight text-ink transition-opacity hover:opacity-75 sm:text-[30px]"
         >
           <span>ashish</span>
           <span className="text-accent">.</span>
         </a>
 
-        {/* Direct DOM-measured gliding highlighter (never sticks inside sticky header) */}
+        {/* Direct DOM-measured gliding highlighter (desktop lg+ to prevent cramped tablet nav) */}
         <nav
           ref={navRef}
-          className="relative hidden items-center justify-self-center gap-1 md:flex"
+          className="relative hidden items-center justify-self-center gap-1 lg:flex"
           aria-label="Site"
           onMouseLeave={() => setHoveredId(null)}
         >
@@ -441,7 +441,7 @@ export default function HeaderNav() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ink/20 bg-[#fffdf9]/80 text-ink transition hover:border-ink/40 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-ink/20 bg-[#fffdf9]/80 text-ink transition hover:border-ink/40 lg:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -457,7 +457,7 @@ export default function HeaderNav() {
       </div>
 
       {mobileOpen && (
-        <div className="border-b border-line bg-paper px-5 py-4 shadow-lg md:hidden">
+        <div className="max-h-[calc(100svh-72px)] overflow-y-auto border-b border-line bg-paper px-5 py-4 shadow-lg lg:hidden">
           <nav className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
               <a
