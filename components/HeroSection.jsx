@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Mascot from "./Mascot";
+import SocialIcons from "./SocialIcons";
 import { heroWords, profile } from "@/data/portfolio";
 
 export default function HeroSection() {
@@ -16,7 +17,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="relative flex min-h-[min(calc(100svh-72px),820px)] flex-col justify-center overflow-x-clip bg-paper px-4 pb-[clamp(56px,9vw,148px)] pt-[clamp(44px,8vw,122px)] sm:px-[clamp(20px,5vw,72px)]">
+    <section className="relative flex min-h-[min(calc(100svh-72px),780px)] flex-col justify-center overflow-x-clip bg-paper px-4 pb-[clamp(40px,6svh,84px)] pt-[clamp(32px,5svh,76px)] sm:px-[clamp(20px,5vw,72px)]">
       {/* Chapter 1 — Perimeter-framed watercolor workshop (compact on 1024px, full on xl+) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {/* Top-left hanging brass pendant lamp with sage ivy & paper airplane */}
@@ -62,7 +63,7 @@ export default function HeroSection() {
         </motion.div>
 
         {/* Bottom-right vintage CRT/server nook, glowing lamp, fern & Bolt with patch cable */}
-        <div className="absolute bottom-2 right-[clamp(14px,3.2vw,68px)] hidden w-[176px] lg:block xl:w-[clamp(230px,22vw,308px)]">
+        <div className="absolute bottom-4 right-[clamp(14px,3.2vw,68px)] hidden w-[176px] lg:block xl:w-[clamp(220px,20vw,286px)]">
           <div className="relative">
             <div
               className="animate-lantern-glow absolute left-[52%] top-[24%] h-16 w-16 rounded-full"
@@ -90,7 +91,7 @@ export default function HeroSection() {
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.25 }}
-        className="absolute bottom-2 left-[clamp(16px,3.5vw,72px)] z-20 hidden w-[132px] lg:block xl:w-[clamp(160px,15.5vw,210px)]"
+        className="absolute bottom-4 left-[clamp(16px,3.5vw,72px)] z-20 hidden w-[132px] lg:block xl:w-[clamp(156px,14vw,196px)]"
       >
         <Mascot variant="bramble" interactive eager />
       </motion.div>
@@ -134,7 +135,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="mx-auto mt-6 max-w-[740px] text-balance text-[clamp(1rem,1.35vw,1.1rem)] leading-[1.68] text-muted"
+          className="mx-auto mt-5 max-w-[740px] text-balance text-[clamp(1rem,1.35vw,1.1rem)] leading-[1.62] text-muted"
         >
           Hey, I&apos;m {profile.name} — a Backend, Systems &amp; DevOps&nbsp;Engineer shipping Go
           microservices, native C++&nbsp;tools, and Kubernetes infrastructure that stays fast under
@@ -145,7 +146,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.18 }}
-          className="mt-7 flex flex-col items-center justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-4"
+          className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4"
         >
           <a
             href="#projects"
@@ -251,18 +252,20 @@ export default function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.25 }}
-          className="mt-5 text-sm text-muted"
+          className="mt-4 text-sm text-muted"
         >
-          Backend &amp; DevOps @ SUJU Digital · VIT &apos;26 · Gorakhpur, India ·{" "}
-          <a
-            href="https://github.com/DrDead0"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
-          >
-            @DrDead0
-          </a>
+          Backend &amp; DevOps @ SUJU Digital · VIT &apos;26 · Gorakhpur, India
         </motion.p>
+
+        {/* Visible Social Media Icon Row */}
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="mt-3"
+        >
+          <SocialIcons variant="pill" includeEmail />
+        </motion.div>
 
         {/* Mobile / Tablet Scenery Preview */}
         <div className="mt-9 flex items-end justify-center gap-4 lg:hidden">

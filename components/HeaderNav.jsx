@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { flushSync } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { profile } from "@/data/portfolio";
+import SocialIcons from "./SocialIcons";
 
 const NAV_LINKS = [
   { label: "About", href: "#about", id: "about" },
@@ -487,6 +488,9 @@ export default function HeaderNav() {
                 <span className="say-hello-dot h-1.5 w-1.5 rounded-full bg-[#fbdcae]" />
                 <span>Say hello</span>
               </a>
+            </div>
+            <div className="mt-4 flex justify-center border-t border-line/70 pt-3">
+              <SocialIcons variant="pill" includeEmail />
             </div>
           </nav>
         </div>

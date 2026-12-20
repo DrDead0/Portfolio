@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Bramble — Ashish Chaurasiya">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#24385e"/>
+      <stop offset="100%" stop-color="#131e34"/>
+    </linearGradient>
+    <clipPath id="tile">
+      <rect width="512" height="512" rx="118"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <circle cx="256" cy="248" r="200" fill="#f4cc76" fill-opacity="0.09"/>
+    <!-- Terracotta bandana shoulders -->
+    <ellipse cx="256" cy="529" rx="220" ry="161" fill="#de662e"/>
+    <polygon points="148,388 364,388 256,488" fill="#f28e4e"/>
+    <path d="M166 398 L256 478 L346 398" fill="none" stroke="#b64a1c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="316,404 392,390 374,448" fill="#f28e4e"/>
+    <!-- Ears -->
+    <circle cx="138" cy="126" r="66" fill="#b06e34"/>
+    <circle cx="139" cy="127" r="61" fill="#d69252"/>
+    <circle cx="374" cy="126" r="66" fill="#b06e34"/>
+    <circle cx="373" cy="127" r="61" fill="#d69252"/>
+    <circle cx="140" cy="128" r="32" fill="#f4d4ae"/>
+    <circle cx="372" cy="128" r="32" fill="#f4d4ae"/>
+    <!-- Chin shadow -->
+    <ellipse cx="256" cy="390" rx="100" ry="28" fill="#b64a1c"/>
+    <!-- Head & cheeks -->
+    <ellipse cx="256" cy="256" rx="170" ry="148" fill="#d69252"/>
+    <ellipse cx="132" cy="298" rx="56" ry="66" fill="#e0a060"/>
+    <ellipse cx="380" cy="298" rx="56" ry="66" fill="#e0a060"/>
+    <polygon points="232,118 256,78 282,118" fill="#d69252"/>
+    <!-- Collar rim -->
+    <path d="M114 396 Q256 346 398 396 Q398 418 256 420 Q114 418 114 396 Z" fill="#de662e"/>
+    <!-- Cream muzzle -->
+    <ellipse cx="256" cy="314" rx="72" ry="56" fill="#faecd6"/>
+    <!-- Oversized round brass glasses -->
+    <circle cx="174" cy="252" r="59" fill="#fffdf8" fill-opacity="0.95" stroke="#f4cc76" stroke-width="22"/>
+    <circle cx="338" cy="252" r="59" fill="#fffdf8" fill-opacity="0.95" stroke="#f4cc76" stroke-width="22"/>
+    <path d="M226 244 Q256 220 286 244" fill="none" stroke="#f4cc76" stroke-width="18" stroke-linecap="round"/>
+    <!-- Eyes -->
+    <circle cx="176" cy="254" r="24" fill="#1e1816"/>
+    <circle cx="336" cy="254" r="24" fill="#1e1816"/>
+    <circle cx="182" cy="246" r="8.5" fill="#ffffff"/>
+    <circle cx="342" cy="246" r="8.5" fill="#ffffff"/>
+    <!-- Nose & smile -->
+    <ellipse cx="256" cy="295" rx="24" ry="17" fill="#1e1816"/>
+    <ellipse cx="254" cy="289" rx="8" ry="5" fill="#60524a"/>
+    <path d="M224 322 Q240 340 256 320 Q272 340 288 322" fill="none" stroke="#1e1816" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Subtle lens highlights -->
+    <path d="M134 222 L168 202 M298 222 L332 202" stroke="#ffffff" stroke-opacity="0.72" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <rect x="3" y="3" width="506" height="506" rx="115" fill="none" stroke="#fffdf9" stroke-opacity="0.11" stroke-width="6"/>
+</svg>

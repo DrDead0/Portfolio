@@ -73,22 +73,22 @@ export default function AboutAndStack() {
       {/* Responsive Bento About: 1 col phone -> 2 col balanced tablet -> 3 col desktop */}
       <div className="mx-auto max-w-[1240px] px-4 sm:px-[clamp(20px,5vw,72px)]">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-[0.88fr_1.18fr_1.16fr]">
-          {/* Card 1: Clean Portrait Card */}
+          {/* Card 1: Clean Portrait Card (true 4:5 portrait framing on phones like Nothing 3a) */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             whileHover={{ y: -4, rotate: -1 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
-            className="rounded-[24px] border border-line bg-paper-card p-3 transition-shadow duration-300 hover:shadow-[0_18px_36px_-22px_rgba(30,45,74,0.22)]"
+            className="mx-auto w-full max-w-[400px] rounded-[24px] border border-line bg-paper-card p-3 transition-shadow duration-300 hover:shadow-[0_18px_36px_-22px_rgba(30,45,74,0.22)] md:mx-0 md:max-w-none"
           >
-            <div className="relative h-[320px] overflow-hidden rounded-[16px] bg-[#ebe5db] sm:h-[360px] md:h-full md:min-h-[300px] lg:min-h-[310px]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[16px] bg-[#ebe5db] md:aspect-auto md:h-full md:min-h-[340px] lg:min-h-[310px]">
               <img
                 src="/art/ashish-portrait.jpg"
                 alt={profile.name}
-                className="h-full w-full object-cover object-[50%_14%]"
+                className="h-full w-full object-cover object-[50%_16%]"
               />
-              <div className="absolute inset-x-3 bottom-3 rounded-xl bg-[#fffdf9]/95 px-4 py-2.5 text-center backdrop-blur-sm">
+              <div className="absolute inset-x-3 bottom-3 rounded-xl bg-[#fffdf9]/95 px-4 py-2.5 text-center shadow-[0_6px_18px_-10px_rgba(30,45,74,0.28)] backdrop-blur-sm">
                 <p className="font-sans text-[14px] font-bold leading-tight text-ink">
                   {profile.name}
                 </p>
