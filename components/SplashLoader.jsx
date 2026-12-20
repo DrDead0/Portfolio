@@ -29,7 +29,7 @@ export default function SplashLoader() {
           className="fixed inset-0 z-[200] flex cursor-pointer flex-col items-center justify-center gap-5 px-6"
           style={{
             background:
-              "radial-gradient(60% 50% at 50% 45%, rgba(154, 111, 6, 0.08), transparent 70%), #f6f3ef",
+              "radial-gradient(60% 50% at 50% 45%, rgba(154, 111, 6, 0.1), transparent 70%), var(--paper)",
           }}
           role="status"
           aria-live="polite"
@@ -62,7 +62,7 @@ export default function SplashLoader() {
           </motion.div>
 
           <div
-            className="animate-splash-spin h-[24px] w-[24px] rounded-full border-2 border-[#1e2d4a]/15 border-t-[#9a6f06]"
+            className="animate-splash-spin h-[24px] w-[24px] rounded-full border-2 border-ink/15 border-t-ochre"
             aria-hidden="true"
           />
         </motion.div>

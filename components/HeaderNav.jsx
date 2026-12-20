@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { flushSync } from "react-dom";
+import { AnimatePresence, motion } from "motion/react";
 import { profile } from "@/data/portfolio";
 
 const NAV_LINKS = [
@@ -15,12 +16,94 @@ const NAV_LINKS = [
 export default function HeaderNav() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isBrown, setIsBrown] = useState(false);
   const [activeId, setActiveId] = useState("");
   const [hoveredId, setHoveredId] = useState(null);
   const [marker, setMarker] = useState({ left: 0, width: 0, visible: false, instant: true });
   const navRef = useRef(null);
   const linkRefs = useRef({});
   const wasVisibleRef = useRef(false);
+  const themeAnimatingRef = useRef(false);
+
+  useEffect(() => {
+    setIsBrown(document.documentElement.classList.contains("theme-brown"));
+  }, []);
+
+  const toggleTheme = (e) => {
+    if (themeAnimatingRef.current) return;
+    const next = !isBrown;
+    const root = document.documentElement;
+
+    const applyTheme = () => {
+      flushSync(() => setIsBrown(next));
+      root.classList.toggle("theme-brown", next);
+    };
+
+    const persistTheme = () => {
+      try {
+        localStorage.setItem("theme", next ? "brown" : "light");
+      } catch {}
+    };
+
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (typeof document.startViewTransition !== "function" || reducedMotion) {
+      applyTheme();
+      persistTheme();
+      return;
+    }
+
+    // Exact origin point at the center of the clicked moon/sun button
+    const btn = e?.currentTarget;
+    const rect = btn?.getBoundingClientRect();
+    const x = Math.round(rect ? rect.left + rect.width / 2 : window.innerWidth / 2);
+    const y = Math.round(rect ? rect.top + rect.height / 2 : 36);
+    const maxRadius = Math.ceil(
+      Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))
+    );
+
+    themeAnimatingRef.current = true;
+    root.classList.add("is-theme-switching");
+
+    let vt;
+    try {
+      vt = document.startViewTransition(() => {
+        applyTheme();
+      });
+    } catch {
+      root.classList.remove("is-theme-switching");
+      themeAnimatingRef.current = false;
+      applyTheme();
+      persistTheme();
+      return;
+    }
+
+    vt.ready
+      .then(() => {
+        // Pure compositor clip-path reveal only (zero per-frame filter shaders -> silky 60/120fps)
+        root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${maxRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 520,
+            easing: "cubic-bezier(0.32, 0.72, 0, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          }
+        );
+      })
+      .catch(() => {});
+
+    vt.finished
+      .catch(() => {})
+      .finally(() => {
+        root.classList.remove("is-theme-switching");
+        themeAnimatingRef.current = false;
+        persistTheme();
+      });
+  };
 
   // Measure the active/hovered link directly inside <nav> (no sticky layoutId bugs)
   const measureMarker = useCallback((id) => {
@@ -118,8 +201,8 @@ export default function HeaderNav() {
     <header
       className={`sticky top-0 z-40 h-[72px] transition-all duration-200 backdrop-blur-[16px] backdrop-saturate-[1.4] ${
         scrolled
-          ? "bg-[#f6f3ef]/92 shadow-[0_1px_16px_rgba(30,45,74,0.06)]"
-          : "bg-[#f6f3ef]/78"
+          ? "bg-paper/90 shadow-[0_1px_16px_rgba(30,45,74,0.08)]"
+          : "bg-paper/80"
       }`}
     >
       <div className="mx-auto grid h-full max-w-[1440px] grid-cols-2 items-center px-[clamp(20px,5vw,72px)] md:grid-cols-[1fr_auto_1fr]">
@@ -195,7 +278,57 @@ export default function HeaderNav() {
           })}
         </nav>
 
-        <div className="flex items-center justify-self-end gap-4">
+        <div className="flex items-center justify-self-end gap-3">
+          {/* Warm Espresso Brown / Paper theme toggle with spinning moon <-> sun morph */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isBrown ? "Switch to light paper mode" : "Switch to brown dark mode"}
+            title={isBrown ? "Light paper mode" : "Brown dark mode"}
+            className="relative inline-flex h-[36px] w-[36px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink/20 bg-paper-card text-ink transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[1px] hover:border-accent/50 hover:text-accent active:scale-[0.9] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {isBrown ? (
+                <motion.svg
+                  key="sun"
+                  initial={{ rotate: -140, scale: 0.35, opacity: 0 }}
+                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                  exit={{ rotate: 140, scale: 0.35, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+                  className="h-[16px] w-[16px] text-ochre"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4.2" />
+                  <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+                </motion.svg>
+              ) : (
+                <motion.svg
+                  key="moon"
+                  initial={{ rotate: 140, scale: 0.35, opacity: 0 }}
+                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                  exit={{ rotate: -140, scale: 0.35, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+                  className="h-[15px] w-[15px]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+                </motion.svg>
+              )}
+            </AnimatePresence>
+          </button>
+
           {/* Resume — Tactile stacked paper slip with a terracotta paperclip */}
           <a
             href={profile.resumeUrl}
@@ -252,7 +385,7 @@ export default function HeaderNav() {
           {/* Say hello — Deep navy ink stamp pill with rising terracotta fill & flying paper plane */}
           <a
             href="#contact"
-            className="group relative hidden h-[38px] items-center gap-2 overflow-hidden rounded-full bg-ink pl-4 pr-3.5 font-sans text-[13.5px] font-semibold text-[#fffdf9] shadow-[0_8px_18px_-10px_rgba(30,45,74,0.55)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[1.5px] hover:shadow-[0_10px_22px_-8px_rgba(184,90,31,0.5)] active:translate-y-0 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper sm:inline-flex"
+            className="group relative hidden h-[38px] items-center gap-2 overflow-hidden rounded-full bg-ink pl-4 pr-3.5 font-sans text-[13.5px] font-semibold text-on-ink shadow-[0_8px_18px_-10px_rgba(30,45,74,0.55)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[1.5px] hover:shadow-[0_10px_22px_-8px_rgba(184,90,31,0.5)] active:translate-y-0 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper sm:inline-flex"
           >
             <span
               aria-hidden="true"
@@ -260,7 +393,7 @@ export default function HeaderNav() {
             />
 
             <span className="relative z-10 inline-flex items-center gap-2">
-              <span className="h-[6px] w-[6px] rounded-full bg-[#fbdcae] transition-transform duration-300 group-hover:scale-125" />
+              <span className="say-hello-dot h-[6px] w-[6px] rounded-full bg-[#fbdcae] transition-transform duration-300 group-hover:scale-125" />
               <span className="relative grid h-[18px] overflow-hidden text-center leading-[18px]">
                 <span className="col-start-1 row-start-1 whitespace-nowrap transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
                   Say hello
@@ -349,9 +482,9 @@ export default function HeaderNav() {
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-ink py-2.5 text-sm font-semibold text-[#fffdf9]"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-ink py-2.5 text-sm font-semibold text-on-ink"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#fbdcae]" />
+                <span className="say-hello-dot h-1.5 w-1.5 rounded-full bg-[#fbdcae]" />
                 <span>Say hello</span>
               </a>
             </div>

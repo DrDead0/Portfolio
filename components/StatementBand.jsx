@@ -228,8 +228,8 @@ export default function StatementBand() {
                           key={i}
                           className="rounded-[3px] font-semibold transition-all duration-300"
                           style={{
-                            color: isHovered ? "#1e2d4a" : "#3b3a34",
-                            backgroundImage: "linear-gradient(#fbdcae, #fbdcae)",
+                            color: isHovered ? "var(--ink)" : "var(--ink-soft)",
+                            backgroundImage: "linear-gradient(var(--hl), var(--hl))",
                             backgroundRepeat: "no-repeat",
                             backgroundPosition: "0 72%",
                             backgroundSize: isHovered ? "100% 78%" : "0% 78%",

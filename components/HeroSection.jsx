@@ -149,7 +149,7 @@ export default function HeroSection() {
         >
           <a
             href="#projects"
-            className="group relative inline-flex h-[50px] items-center gap-3 overflow-hidden rounded-[12px] bg-ink pl-4 pr-2 font-sans text-[14.5px] font-semibold text-[#fffdf9] shadow-[0_12px_26px_-14px_rgba(30,45,74,0.6)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[2px] hover:shadow-[0_16px_30px_-12px_rgba(184,90,31,0.5)] active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
+            className="group relative inline-flex h-[50px] items-center gap-3 overflow-hidden rounded-[12px] bg-ink pl-4 pr-2 font-sans text-[14.5px] font-semibold text-on-ink shadow-[0_12px_26px_-14px_rgba(30,45,74,0.6)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[2px] hover:shadow-[0_16px_30px_-12px_rgba(184,90,31,0.5)] active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
           >
             <span
               aria-hidden="true"
@@ -158,7 +158,7 @@ export default function HeroSection() {
             <span className="relative z-10 inline-flex items-center gap-2.5">
               <span
                 aria-hidden="true"
-                className="font-mono text-[14px] font-bold text-[#fbdcae] transition-transform duration-300 group-hover:scale-110"
+                className="hero-cta-prompt font-mono text-[14px] font-bold text-[#fbdcae] transition-transform duration-300 group-hover:scale-110"
               >
                 $
               </span>
@@ -174,7 +174,7 @@ export default function HeroSection() {
                 </span>
               </span>
             </span>
-            <span className="relative z-10 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[8px] bg-[#fbdcae] text-ink transition-all duration-300 group-hover:rounded-full group-hover:bg-[#fffdf9] group-hover:text-accent">
+            <span className="hero-cta-badge relative z-10 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[8px] bg-[#fbdcae] text-ink transition-all duration-300 group-hover:rounded-full group-hover:bg-[#fffdf9] group-hover:text-accent">
               <svg
                 className="h-[15px] w-[15px] -rotate-45 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-[1px] group-hover:rotate-0"
                 viewBox="0 0 16 16"
@@ -220,7 +220,7 @@ export default function HeroSection() {
                 </span>
               </span>
             </span>
-            <span className="relative z-10 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[8px] bg-[#f1ede4] text-accent transition-all duration-300 group-hover:rounded-full group-hover:bg-accent group-hover:text-[#fffdf9]">
+            <span className="relative z-10 flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[8px] bg-[#f1ede4] text-accent transition-all duration-300 group-hover:rounded-full group-hover:bg-accent group-hover:text-on-ink">
               <svg
                 className="h-[15px] w-[15px] overflow-visible"
                 viewBox="0 0 14 14"

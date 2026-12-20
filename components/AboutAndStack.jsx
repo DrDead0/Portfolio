@@ -12,7 +12,7 @@ const SKILL_GROUPS = [
   {
     id: "backend",
     label: "Backend",
-    bg: "#e7efe9",
+    bg: "var(--tray-sage-soft)",
     items: [
       "Go",
       "Gin",
@@ -29,13 +29,13 @@ const SKILL_GROUPS = [
   {
     id: "systems",
     label: "Systems",
-    bg: "#f2ebd8",
+    bg: "var(--tray-ochre-soft)",
     items: ["C", "C++", "Linux", "Bash", "Networking", "Concurrency", "CMake", "Git"],
   },
   {
     id: "infra",
     label: "Infra",
-    bg: "#e5edf3",
+    bg: "var(--tray-sky-soft)",
     items: [
       "Docker",
       "Kubernetes",
@@ -195,7 +195,7 @@ export default function AboutAndStack() {
                       )}
                       <span
                         className={`relative z-10 whitespace-nowrap ${
-                          active ? "text-[#fffdf9]" : "text-ink-soft hover:text-ink"
+                          active ? "text-on-ink" : "text-ink-soft hover:text-ink"
                         }`}
                       >
                         {group.label}

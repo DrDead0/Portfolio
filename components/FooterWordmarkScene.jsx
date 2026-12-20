@@ -39,8 +39,7 @@ export default function FooterWordmarkScene() {
           </div>
 
           <span
-            className="block select-none font-wordmark text-[clamp(3.6rem,16.8cqw,15.5rem)] font-semibold lowercase leading-[0.76] tracking-[-0.04em] md:ml-[clamp(10px,1.8vw,28px)]"
-            style={{ color: "#e8dfc8" }}
+            className="footer-wordmark block select-none font-wordmark text-[clamp(3.6rem,16.8cqw,15.5rem)] font-semibold lowercase leading-[0.76] tracking-[-0.04em] md:ml-[clamp(10px,1.8vw,28px)]"
           >
             ashish<span className="text-accent">.</span>
           </span>

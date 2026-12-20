@@ -37,6 +37,11 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="brown"){document.documentElement.classList.add("theme-brown");}}catch(e){}`,
+          }}
+        />
         <link rel="preload" as="image" href="/art/crew/bramble-sleep.webp" type="image/webp" />
         <link rel="preload" as="image" href="/art/crew/bramble-wave.webp" type="image/webp" />
         <link rel="preload" as="image" href="/art/crew/hero-top-lamp.webp" type="image/webp" />

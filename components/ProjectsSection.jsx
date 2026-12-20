@@ -10,14 +10,14 @@ import Mascot from "./Mascot";
  * automatically feel cohesive, balanced, and crafted.
  */
 const CARD_THEMES = [
-  { bg: "#e2efe8", accent: "#2d6a4f", tag: "go · grpc" },
-  { bg: "#f4e4dc", accent: "#b85a1f", tag: "node · mongodb" },
-  { bg: "#f3ebd2", accent: "#9a6f06", tag: "c++23 · cli" },
-  { bg: "#e2ebf2", accent: "#2c5d85", tag: "c++23 · qt" },
-  { bg: "#ede4ea", accent: "#6b4457", tag: "systems" },
-  { bg: "#e6ece2", accent: "#485c3a", tag: "infra" },
-  { bg: "#eee5de", accent: "#6e4730", tag: "backend" },
-  { bg: "#e1ecee", accent: "#2b5c61", tag: "tooling" },
+  { bg: "var(--tray-sage)", accent: "var(--proj-sage)", tag: "go · grpc" },
+  { bg: "var(--tray-coral)", accent: "var(--proj-coral)", tag: "node · mongodb" },
+  { bg: "var(--tray-ochre)", accent: "var(--proj-ochre)", tag: "c++23 · cli" },
+  { bg: "var(--tray-sky)", accent: "var(--proj-sky)", tag: "c++23 · qt" },
+  { bg: "var(--tray-plum)", accent: "var(--proj-plum)", tag: "systems" },
+  { bg: "var(--tray-moss)", accent: "var(--proj-moss)", tag: "infra" },
+  { bg: "var(--tray-walnut)", accent: "var(--proj-walnut)", tag: "backend" },
+  { bg: "var(--tray-teal)", accent: "var(--proj-teal)", tag: "tooling" },
 ];
 
 const HALOMAIL_SLOTS = [
@@ -297,7 +297,7 @@ function UnigoMini() {
 
 function BookCliMini() {
   return (
-    <div className="w-full max-w-[348px] -rotate-[1deg] rounded-xl bg-ink px-4 py-3.5 font-mono text-[11px] leading-[1.68] text-[#f6f3ef] shadow-[0_12px_26px_-16px_rgba(30,45,74,0.55)] transition-transform duration-300 ease-out group-hover:rotate-0">
+    <div className="terminal-surface w-full max-w-[348px] -rotate-[1deg] rounded-xl bg-ink px-4 py-3.5 font-mono text-[11px] leading-[1.68] text-[#f6f3ef] shadow-[0_12px_26px_-16px_rgba(30,45,74,0.55)] transition-transform duration-300 ease-out group-hover:rotate-0">
       <p className="text-[#fbdcae]">
         book&gt; index ./repo
         <span className="ml-1 inline-block h-[11px] w-[5.5px] translate-y-[1.5px] bg-[#fbdcae] opacity-85 animate-pulse" />
@@ -435,7 +435,7 @@ function SlicePanel({ items, activeKey, onSelect, accent, tint, layoutId, render
                   className="absolute inset-0 rounded-lg"
                 />
               )}
-              <span className={`relative z-10 ${active ? "text-[#fffdf9]" : "text-ink-soft"}`}>
+              <span className={`relative z-10 ${active ? "text-on-ink" : "text-ink-soft"}`}>
                 {item.label}
               </span>
             </button>
@@ -802,7 +802,7 @@ export default function ProjectsSection() {
                     type="button"
                     onClick={() => setSelectedIdx(null)}
                     aria-label="Close project details"
-                    className="ml-1 flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-[#fffdf9] font-sans text-sm font-bold text-ink transition hover:border-ink/30 hover:bg-ink hover:text-[#fffdf9]"
+                    className="ml-1 flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-[#fffdf9] font-sans text-sm font-bold text-ink transition hover:border-ink/30 hover:bg-ink hover:text-on-ink"
                   >
                     ×
                   </button>
@@ -869,7 +869,7 @@ export default function ProjectsSection() {
                     href={activeProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2.5 font-sans text-[13.5px] font-semibold text-[#fffdf9] transition hover:bg-accent"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2.5 font-sans text-[13.5px] font-semibold text-on-ink transition hover:bg-accent"
                   >
                     <span>Visit live site</span>
                     <span aria-hidden="true">↗</span>

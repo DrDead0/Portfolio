@@ -10,6 +10,19 @@
  * - font-mono (Inconsolata): ONLY code/CLI snippets, PR numbers, dates, and technical IDs
  */
 :root {
+  --paper-rgb: 246 243 239;
+  --paper-bright-rgb: 249 249 246;
+  --paper-card-rgb: 255 253 249;
+  --paper-panel-rgb: 241 237 228;
+  --ink-rgb: 30 45 74;
+  --on-ink-rgb: 255 253 249;
+  --ink-soft-rgb: 59 58 52;
+  --muted-rgb: 105 102 95;
+  --line-rgb: 222 219 210;
+  --line-strong-rgb: 187 181 168;
+  --accent-rgb: 184 90 31;
+  --ochre-rgb: 154 111 6;
+
   --paper: #f6f3ef;
   --hero-bg: #f9f9f6;
   --card-bg: #fffdf9;
@@ -23,12 +36,95 @@
   --ochre: #9a6f06;
   --brand-mint: #2effd1;
   --hl: #fbdcae;
+  --footer-wm: #e8dfc8;
+
+  /* Earthy card tray tints (Light Paper) */
+  --tray-sage: #e2efe8;
+  --tray-sage-soft: #e7efe9;
+  --tray-coral: #f4e4dc;
+  --tray-ochre: #f3ebd2;
+  --tray-ochre-soft: #f2ebd8;
+  --tray-sky: #e2ebf2;
+  --tray-sky-soft: #e5edf3;
+  --tray-plum: #ede4ea;
+  --tray-moss: #e6ece2;
+  --tray-walnut: #eee5de;
+  --tray-teal: #e1ecee;
+
+  /* Project accents (Light Paper) */
+  --proj-sage: #2d6a4f;
+  --proj-coral: #b85a1f;
+  --proj-ochre: #9a6f06;
+  --proj-sky: #2c5d85;
+  --proj-plum: #6b4457;
+  --proj-moss: #485c3a;
+  --proj-walnut: #6e4730;
+  --proj-teal: #2b5c61;
+}
+
+/* Warm Espresso Brown Dark Mode ("Late-Night Workshop") */
+html.theme-brown {
+  --paper-rgb: 29 20 16;
+  --paper-bright-rgb: 36 25 20;
+  --paper-card-rgb: 40 28 22;
+  --paper-panel-rgb: 51 36 28;
+  --ink-rgb: 247 236 221;
+  --on-ink-rgb: 29 20 16;
+  --ink-soft-rgb: 228 210 188;
+  --muted-rgb: 194 170 145;
+  --line-rgb: 74 54 42;
+  --line-strong-rgb: 108 80 63;
+  --accent-rgb: 240 150 82;
+  --ochre-rgb: 240 202 106;
+
+  --paper: #1d1410;
+  --hero-bg: #241914;
+  --card-bg: #281c16;
+  --ink: #f7ecdd;
+  --ink-soft: #e4d2bc;
+  --muted: #c2aa91;
+  --line: #4a362a;
+  --line-strong: #6c503f;
+  --accent: #f09652;
+  --ochre: #f0ca6a;
+  --hl: #663d1e;
+  --footer-wm: #3b2a21;
+
+  /* Earthy roasted card trays (Warm Espresso Brown) */
+  --tray-sage: #213028;
+  --tray-sage-soft: #23312a;
+  --tray-coral: #3b251c;
+  --tray-ochre: #382c1c;
+  --tray-ochre-soft: #362a1b;
+  --tray-sky: #222e36;
+  --tray-sky-soft: #243038;
+  --tray-plum: #33232c;
+  --tray-moss: #283024;
+  --tray-walnut: #38261d;
+  --tray-teal: #213132;
+
+  /* Luminous high-contrast project accents on espresso */
+  --proj-sage: #74cfa3;
+  --proj-coral: #f09652;
+  --proj-ochre: #f0ca6a;
+  --proj-sky: #84bce0;
+  --proj-plum: #daa2bc;
+  --proj-moss: #a8ca90;
+  --proj-walnut: #dfa886;
+  --proj-teal: #7cc9ce;
+  color-scheme: dark;
+}
+
+html.theme-brown ::selection {
+  background-color: #6d4120;
+  color: #f7ecdd;
 }
 
 html {
   scroll-behavior: smooth;
   background-color: var(--paper);
   color: var(--ink);
+  transition: background-color 0.25s ease, color 0.2s ease;
 }
 
 body {
@@ -37,6 +133,7 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.2s ease;
 }
 
 /* Blend clean white-paper illustrations seamlessly into warm paper */
@@ -52,6 +149,11 @@ body {
   margin: 0 -0.12em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+.footer-wordmark {
+  color: var(--footer-wm);
+  transition: color 0.25s ease;
 }
 
 /* Animated line-drawing icons on hover (autter.dev .hicon pattern) */
@@ -162,6 +264,313 @@ body {
 .marquee-mask:hover .marquee-track,
 .marquee-mask:hover .marquee-track-reverse {
   animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Brown Dark Mode Surface & SVG Harmonization
+   Keeps every card, tab, terminal, form input, badge, and inline diagram
+   richly roasted & high-contrast with zero blinding white boxes.
+   ========================================================================== */
+html.theme-brown .bg-white,
+html.theme-brown .bg-\[\#fffdf9\],
+html.theme-brown .bg-\[\#fffdf9\]\/95,
+html.theme-brown .bg-\[\#fffdf9\]\/80 {
+  background-color: #281c16;
+}
+
+html.theme-brown .hover\:bg-\[\#fffaf0\]:hover,
+html.theme-brown .group:hover .group-hover\:bg-\[\#fffaf0\] {
+  background-color: #36261e;
+}
+
+html.theme-brown .bg-\[\#f6f3ef\] {
+  background-color: #211712;
+}
+
+html.theme-brown .bg-\[\#f4efe7\],
+html.theme-brown .bg-\[\#f4efe7\]\/95,
+html.theme-brown .bg-\[\#f4efe6\] {
+  background-color: #33241c;
+}
+
+html.theme-brown .hover\:bg-\[\#f4efe7\]:hover,
+html.theme-brown .hover\:bg-\[\#ebe3d5\]:hover {
+  background-color: #3f2d23;
+}
+
+html.theme-brown .hover\:bg-\[\#11120f\]\/5:hover {
+  background-color: rgba(247, 236, 221, 0.08);
+}
+
+html.theme-brown .bg-\[\#faf7f2\] {
+  background-color: #2c1f19;
+}
+
+html.theme-brown .bg-\[\#f1ede4\],
+html.theme-brown .bg-\[\#e9e3d8\],
+html.theme-brown .bg-\[\#e8e0d2\],
+html.theme-brown .bg-\[\#ebe5db\] {
+  background-color: #3a2a21;
+}
+
+html.theme-brown .bg-\[\#faeedc\] {
+  background-color: #463022;
+}
+
+html.theme-brown .bg-\[\#fbdcae\] {
+  background-color: #663d1e;
+}
+
+/* Crisp warm brass accents on light cream CTA pills in Brown Mode */
+html.theme-brown .hero-cta-prompt {
+  color: #a84d15;
+}
+
+html.theme-brown .group:hover .hero-cta-prompt {
+  color: #1d1410;
+}
+
+html.theme-brown .hero-cta-badge {
+  background-color: #f09652;
+  color: #1d1410;
+}
+
+html.theme-brown .group:hover .hero-cta-badge {
+  background-color: #1d1410;
+  color: #f09652;
+}
+
+html.theme-brown .say-hello-dot {
+  background-color: #b85a1f;
+}
+
+html.theme-brown .group:hover .say-hello-dot {
+  background-color: #1d1410;
+}
+
+html.theme-brown .bg-\[\#e2efe8\] {
+  background-color: #213028;
+}
+
+html.theme-brown .bg-\[\#f4ebd0\] {
+  background-color: #382c1c;
+}
+
+html.theme-brown .bg-\[\#e2ecf4\] {
+  background-color: #222e36;
+}
+
+html.theme-brown .bg-\[\#f4dfd6\],
+html.theme-brown .bg-\[\#f3e6df\] {
+  background-color: #3b251c;
+}
+
+html.theme-brown .bg-\[\#eaf3ee\] {
+  background-color: #1f3529;
+}
+
+html.theme-brown .bg-\[\#f8ede3\] {
+  background-color: #442a1b;
+}
+
+html.theme-brown .bg-\[\#9a6f06\] {
+  background-color: #f0ca6a;
+}
+
+html.theme-brown .bg-\[\#2d6a4f\] {
+  background-color: #74cfa3;
+}
+
+html.theme-brown .bg-\[\#1e2d4a\]\/25 {
+  background-color: rgba(12, 7, 4, 0.62);
+}
+
+html.theme-brown .bg-\[\#1e2d4a\],
+html.theme-brown .terminal-surface {
+  background-color: #150e0a;
+  color: #f7ecdd;
+}
+
+html.theme-brown .text-\[\#f6f3ef\] {
+  color: #f7ecdd;
+}
+
+html.theme-brown .text-\[\#f6f3ef\]\/90 {
+  color: rgba(247, 236, 221, 0.92);
+}
+
+html.theme-brown .text-\[\#f6f3ef\]\/80 {
+  color: rgba(247, 236, 221, 0.84);
+}
+
+html.theme-brown .text-\[\#f6f3ef\]\/70 {
+  color: rgba(247, 236, 221, 0.74);
+}
+
+html.theme-brown .text-\[\#f6f3ef\]\/60 {
+  color: rgba(247, 236, 221, 0.66);
+}
+
+html.theme-brown .text-\[\#5c5952\] {
+  color: #d6c0a6;
+}
+
+html.theme-brown .text-\[\#2d6a4f\] {
+  color: #8ce0b7;
+}
+
+html.theme-brown .text-\[\#9a4d17\] {
+  color: #f5aa70;
+}
+
+html.theme-brown .text-\[\#9a6f06\] {
+  color: #f0ca6a;
+}
+
+html.theme-brown .border-\[\#d8d3c8\],
+html.theme-brown .border-\[\#e5dfd4\],
+html.theme-brown .border-\[\#ded8cc\],
+html.theme-brown .border-\[\#ede7dc\] {
+  border-color: #4f392c;
+}
+
+html.theme-brown .border-\[\#c8dfd2\] {
+  border-color: #3a6952;
+}
+
+html.theme-brown .border-\[\#e8cfb9\] {
+  border-color: #7c4b2b;
+}
+
+html.theme-brown .border-\[\#9a6f06\]\/45 {
+  border-color: rgba(240, 202, 106, 0.45);
+}
+
+html.theme-brown .border-\[\#2d6a4f\]\/45 {
+  border-color: rgba(116, 207, 163, 0.45);
+}
+
+html.theme-brown .border-\[\#b85a1f\]\/50 {
+  border-color: rgba(240, 150, 82, 0.52);
+}
+
+html.theme-brown .divide-\[\#ebe6dc\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #423026;
+}
+
+/* Inline SVG architecture diagrams & career curve adapt crisply in Brown Mode */
+html.theme-brown svg rect[fill="#fffdf9"] {
+  fill: #281c16;
+}
+
+html.theme-brown svg rect[fill="#1e2d4a"] {
+  fill: #150e0a;
+  stroke: #7a5b48;
+  stroke-opacity: 0.7;
+}
+
+html.theme-brown svg rect[stroke="#1e2d4a"],
+html.theme-brown svg use[stroke="#1e2d4a"],
+html.theme-brown svg line[stroke="#1e2d4a"] {
+  stroke: #d4bca0;
+}
+
+html.theme-brown svg text[fill="#1e2d4a"] {
+  fill: #f7ecdd;
+}
+
+html.theme-brown svg text[fill="#69665f"] {
+  fill: #c2aa91;
+}
+
+html.theme-brown svg text[fill="#f6f3ef"] {
+  fill: #f7ecdd;
+}
+
+html.theme-brown svg circle[fill="#fffdf9"] {
+  fill: #281c16;
+}
+
+html.theme-brown svg [stroke="#2d6a4f"] {
+  stroke: #74cfa3;
+}
+
+html.theme-brown svg [fill="#2d6a4f"] {
+  fill: #74cfa3;
+}
+
+html.theme-brown svg [stroke="#b85a1f"] {
+  stroke: #f09652;
+}
+
+html.theme-brown svg [fill="#b85a1f"] {
+  fill: #f09652;
+}
+
+html.theme-brown svg [fill="#2c5d85"] {
+  fill: #84bce0;
+}
+
+html.theme-brown svg stop[stop-color="#9a6f06"] {
+  stop-color: #f0ca6a;
+}
+
+html.theme-brown svg stop[stop-color="#2d6a4f"] {
+  stop-color: #74cfa3;
+}
+
+html.theme-brown svg stop[stop-color="#b85a1f"] {
+  stop-color: #f09652;
+}
+
+html.theme-brown svg stop[stop-color="#fbdcae"] {
+  stop-color: #9e6232;
+}
+
+html.theme-brown svg stop[stop-color="#f6f3ef"] {
+  stop-color: #1d1410;
+}
+
+/* Gentle lamplight warmth on watercolor crew cutouts in Brown Mode */
+html.theme-brown img[src*="/art/crew/"] {
+  filter: brightness(0.9) contrast(1.04) saturate(0.97);
+}
+
+html.theme-brown .animate-lantern-glow {
+  opacity: 0.78;
+}
+
+/* Keep the tool ribbon icons crisp and legible on dark walnut */
+html.theme-brown .marquee-mask img {
+  filter: brightness(1.1) contrast(1.06);
+}
+
+/* ==========================================================================
+   Lamplight Eclipse Theme Transition (View Transitions circular reveal)
+   Freezes CSS transitions briefly so snapshots stay razor-sharp while the
+   circular ink/sunrise reveal & glowing brass halo sweep outward.
+   ========================================================================== */
+html.is-theme-switching,
+html.is-theme-switching *,
+html.is-theme-switching *::before,
+html.is-theme-switching *::after {
+  transition: none !important;
+  animation-play-state: paused !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9998;
+  will-change: clip-path;
 }
 
 /* ==========================================================================

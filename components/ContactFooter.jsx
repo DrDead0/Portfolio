@@ -87,7 +87,7 @@ export default function ContactFooter() {
                 <button
                   type="submit"
                   disabled={status.state === "sending"}
-                  className="shrink-0 rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-white transition hover:brightness-90 disabled:opacity-60"
+                  className="shrink-0 rounded-lg bg-accent px-5 py-2.5 text-[0.95rem] font-semibold text-on-ink transition hover:brightness-110 disabled:opacity-60"
                 >
                   {status.state === "sending" ? "Sending..." : "Send"}
                 </button>
@@ -312,7 +312,7 @@ export default function ContactFooter() {
 
           <a
             href="#"
-            className="rounded-full bg-[#e9e3d8] px-3 py-1 text-xs font-semibold text-ink transition hover:bg-ink hover:text-[#fffdf9]"
+            className="rounded-full bg-[#e9e3d8] px-3 py-1 text-xs font-semibold text-ink transition hover:bg-ink hover:text-on-ink"
           >
             Top ↑
           </a>

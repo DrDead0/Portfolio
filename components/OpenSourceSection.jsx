@@ -307,7 +307,7 @@ export default function OpenSourceSection() {
                       )}
                       <span
                         className={`relative z-10 ${
-                          active ? "text-[#fffdf9]" : "text-muted hover:text-ink"
+                          active ? "text-on-ink" : "text-muted hover:text-ink"
                         }`}
                       >
                         {tab} <span className="opacity-70">{count}</span>
