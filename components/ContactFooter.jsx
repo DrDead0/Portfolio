@@ -47,9 +47,9 @@ export default function ContactFooter() {
     >
       {/* Top Editorial Strapline */}
       <div className="relative px-4 pb-4 pt-6 text-center sm:px-[clamp(20px,5vw,72px)]">
-        <p className="mx-auto max-w-4xl text-balance font-display text-[clamp(1.45rem,2.4vw,2.1rem)] font-semibold leading-[1.22] tracking-[-0.025em] text-ink">
-          Cranky backend, tangled system, or a wild OSS idea?{" "}
-          <span className="statement-mark">Let&apos;s talk</span> before it pages someone.
+        <p className="mx-auto max-w-[1380px] text-balance font-display text-[clamp(1.35rem,2.35vw,2.28rem)] font-semibold leading-[1.2] tracking-[-0.025em] text-ink lg:whitespace-nowrap">
+          Cranky backend, tangled system, or wild idea?{" "}
+          <span className="statement-mark">Let&apos;s talk</span> before 3 AM.
         </p>
       </div>
 
